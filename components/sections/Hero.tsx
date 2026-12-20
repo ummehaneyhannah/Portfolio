@@ -5,7 +5,7 @@ import SocialIcon from "../ui/SocialIcon";
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-gradient-to-b from-navy-50 to-white pt-28 pb-16 sm:pt-36 sm:pb-24">
+    <section id="top" className="relative overflow-hidden bg-gradient-to-b from-navy-50 to-white pt-12 pb-16 dark:from-navy-900 dark:to-navy-950 sm:pt-16 sm:pb-20">
       <div className="container-page grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr]">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy-700 ring-1 ring-navy-100">

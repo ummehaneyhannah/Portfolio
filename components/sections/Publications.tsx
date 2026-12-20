@@ -30,9 +30,9 @@ export default function Publications() {
             ))}
           </ul>
           <dl className="mt-5 grid gap-2 text-sm text-slate-600 sm:grid-cols-3">
-            <div><dt className="inline font-semibold text-emerald-800">Accepted</dt> — accepted for presentation/publication.</div>
-            <div><dt className="inline font-semibold text-amber-800">Under Review</dt> — submitted, awaiting decision.</div>
-            <div><dt className="inline font-semibold text-sky-800">Ongoing</dt> — research still in progress.</div>
+            <div><dt className="inline font-semibold text-emerald-800 dark:text-emerald-300">Accepted</dt> — accepted for presentation/publication.</div>
+            <div><dt className="inline font-semibold text-amber-800 dark:text-amber-300">Under Review</dt> — submitted, awaiting decision.</div>
+            <div><dt className="inline font-semibold text-sky-800 dark:text-sky-300">Ongoing</dt> — research still in progress.</div>
           </dl>
         </Reveal>
       </div>

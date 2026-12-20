@@ -49,7 +49,7 @@ export default function Skills() {
                 ))}
               </ul>
             </div>
-            <a href={links.kaggle} target="_blank" rel="noopener noreferrer" className="btn bg-white text-navy-900 hover:bg-navy-50">
+            <a href={links.kaggle} target="_blank" rel="noopener noreferrer" className="btn bg-accent text-white hover:bg-accent-dark">
               View Kaggle profile
             </a>
           </div>

@@ -27,7 +27,7 @@ export default function Contact() {
   }
 
   const input =
-    "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30";
+    "mt-1.5 w-full rounded-lg border border-slate-300 bg-transparent px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30";
 
   return (
     <section id="contact" className="section">
@@ -100,12 +100,12 @@ export default function Contact() {
                 <textarea className={`${input} min-h-[140px] resize-y`} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required maxLength={2000} />
               </label>
               {error && (
-                <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+                <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300">
                   {error}
                 </p>
               )}
               {sent && !error && (
-                <p role="status" className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+                <p role="status" className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
                   Your email app should open with the message ready to send. If nothing opened, write directly to {profile.email}.
                 </p>
               )}

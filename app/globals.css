@@ -59,6 +59,63 @@ body {
   }
 }
 
+/* Tab panel entrance */
+.tab-panel {
+  animation: panelIn 0.28s ease-out;
+}
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark theme (toggled by the `dark` class on <html>)                  */
+/* ------------------------------------------------------------------ */
+html.dark { color-scheme: dark; }
+.dark body { background: #0b1428; color: #cbd5e1; }
+.dark ::selection { background: #2a4a8a; color: #fff; }
+
+/* surfaces */
+.dark .bg-white { background-color: #12213f; }
+.dark .bg-white\/90 { background-color: rgb(11 20 40 / 0.9); }
+.dark .bg-slate-50 { background-color: #0e1a33; }
+.dark .bg-navy-50 { background-color: #162646; }
+.dark .bg-navy-50\/60 { background-color: #0e1a33; }
+.dark .bg-navy-100 { background-color: #1a2d52; }
+.dark .bg-accent-soft { background-color: rgb(14 159 142 / 0.16); }
+.dark .card { background-color: #12213f; border-color: #24365c; box-shadow: none; }
+.dark .chip { background-color: #162646; color: #c3d0ea; --tw-ring-color: #2a4a8a; }
+
+/* text */
+.dark .text-navy-900, .dark .text-navy-800 { color: #f1f5f9; }
+.dark .text-navy-700, .dark .text-navy-600 { color: #cbd5e1; }
+.dark .text-slate-800, .dark .text-slate-700 { color: #cbd5e1; }
+.dark .text-slate-600 { color: #aab6c8; }
+.dark .text-slate-500, .dark .text-slate-400 { color: #8a97ac; }
+.dark .text-accent-dark { color: #2dd4bf; }
+.dark .hover\:text-navy-800:hover, .dark .hover\:text-navy-900:hover { color: #ffffff; }
+.dark .hover\:text-accent-dark:hover { color: #2dd4bf; }
+
+/* borders, rings, dividers */
+.dark .border-slate-200, .dark .border-slate-100 { border-color: #24365c; }
+.dark .border-slate-300 { border-color: #334a73; }
+.dark .border-navy-200, .dark .border-navy-100 { border-color: #2a3f68; }
+.dark .hover\:border-navy-300:hover, .dark .hover\:border-navy-400:hover { border-color: #5f80c0; }
+.dark .ring-navy-100 { --tw-ring-color: #2a3f68; }
+.dark .ring-navy-50 { --tw-ring-color: #0e1a33; }
+.dark .ring-slate-200 { --tw-ring-color: #24365c; }
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #24365c; }
+
+/* hover backgrounds */
+.dark .hover\:bg-navy-50:hover { background-color: #1a2d52; }
+.dark .hover\:bg-accent-soft:hover { background-color: rgb(14 159 142 / 0.2); }
+
+/* buttons */
+.dark .btn-primary { background-color: #0b8a7c; }
+.dark .btn-primary:hover { background-color: #0e9f8e; }
+.dark .btn-outline { background-color: transparent; border-color: #2a4a8a; color: #e2e8f0; }
+.dark .btn-outline:hover { background-color: #162646; border-color: #5f80c0; }
+
 .chat-scroll::-webkit-scrollbar {
   width: 6px;
 }

@@ -1,99 +1,79 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { navItems, profile } from "@/lib/content";
+import { useEffect } from "react";
+import { motion } from "framer-motion";
+import { profile, tabs, type TabId } from "@/lib/content";
+import ThemeToggle from "./ThemeToggle";
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
-
+export default function Navbar({ active, onSelect }: { active: TabId; onSelect: (id: TabId) => void }) {
+  // keep the active tab visible in the scrollable tab row on small screens
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    document.getElementById(`tab-${active}`)?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [active]);
 
-  useEffect(() => {
-    const ids = navItems.map((n) => n.href.slice(1));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(`#${e.target.id}`);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  function onKeyDown(e: React.KeyboardEvent) {
+    const i = tabs.findIndex((t) => t.id === active);
+    let next = -1;
+    if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+    else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = tabs.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    const id = tabs[next].id;
+    onSelect(id);
+    requestAnimationFrame(() => document.getElementById(`tab-${id}`)?.focus());
+  }
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition duration-200 ${
-        scrolled || open ? "border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur" : "bg-transparent"
-      }`}
-    >
-      <nav className="container-page flex h-16 items-center justify-between" aria-label="Primary">
-        <a href="#top" className="font-serif text-lg font-bold tracking-tight text-navy-900" onClick={() => setOpen(false)}>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <div className="container-page flex flex-wrap items-center justify-between lg:flex-nowrap lg:gap-6">
+        <a
+          href="#home"
+          className="order-1 flex h-16 items-center font-serif text-lg font-bold tracking-tight text-navy-900"
+        >
           {profile.name}
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {navItems.map((n) => (
-            <li key={n.href}>
-              <a
-                href={n.href}
-                aria-current={active === n.href ? "true" : undefined}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition ${
-                  active === n.href ? "text-navy-900 underline decoration-accent decoration-2 underline-offset-8" : "text-slate-600 hover:text-navy-800"
-                }`}
-              >
-                {n.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <button
-          className="rounded-md p-2 text-navy-900 lg:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
-      </nav>
-
-      {open && (
-        <div id="mobile-menu" className="border-t border-slate-200 bg-white lg:hidden">
-          <ul className="container-page flex flex-col py-3">
-            {navItems.map((n) => (
-              <li key={n.href}>
-                <a
-                  href={n.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-md px-2 py-3 text-base font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900"
-                >
-                  {n.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div className="order-2 flex h-16 items-center lg:order-3">
+          <ThemeToggle />
         </div>
-      )}
+
+        <nav
+          aria-label="Sections"
+          className="order-3 -mx-5 w-[calc(100%+2.5rem)] overflow-x-auto px-5 sm:-mx-8 sm:w-[calc(100%+4rem)] sm:px-8 lg:order-2 lg:mx-0 lg:w-auto lg:overflow-visible lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <div role="tablist" aria-label="Portfolio sections" onKeyDown={onKeyDown} className="flex h-12 items-center gap-1 lg:h-16">
+            {tabs.map((t) => {
+              const selected = t.id === active;
+              return (
+                <button
+                  key={t.id}
+                  id={`tab-${t.id}`}
+                  role="tab"
+                  type="button"
+                  aria-selected={selected}
+                  aria-controls={`panel-${t.id}`}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => onSelect(t.id)}
+                  className={`relative whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition ${
+                    selected ? "text-navy-900" : "text-slate-600 hover:text-navy-800"
+                  }`}
+                >
+                  {t.label}
+                  {selected && (
+                    <motion.span
+                      layoutId="tab-underline"
+                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-accent"
+                      transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }

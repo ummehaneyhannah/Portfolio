@@ -3,7 +3,7 @@ import SocialIcon from "./ui/SocialIcon";
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-950 text-navy-200">
+    <footer className="border-t border-navy-900 bg-navy-950 text-navy-200">
       <div className="container-page flex flex-col items-center justify-between gap-5 py-10 text-center sm:flex-row sm:text-left">
         <div>
           <p className="font-serif text-lg font-semibold text-white">{profile.name}</p>

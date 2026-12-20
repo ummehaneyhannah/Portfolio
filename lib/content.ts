@@ -235,14 +235,19 @@ export const socials = [
   { id: "kaggle", label: "Kaggle", href: links.kaggle },
 ] as const;
 
-export const navItems = [
-  { href: "#about", label: "About" },
-  { href: "#education", label: "Education" },
-  { href: "#skills", label: "Skills" },
-  { href: "#research", label: "Research" },
-  { href: "#projects", label: "Projects" },
-  { href: "#publications", label: "Publications" },
-  { href: "#achievements", label: "Achievements" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
-];
+/**
+ * The site is tab-based: each tab shows one or more sections.
+ * `sections` lists the section ids inside the tab, so old links like
+ * "#publications" still open the right tab.
+ */
+export const tabs = [
+  { id: "home", label: "Home", sections: ["top", "about"] },
+  { id: "education", label: "Education", sections: ["education"] },
+  { id: "skills", label: "Skills", sections: ["skills"] },
+  { id: "research", label: "Research", sections: ["research", "publications"] },
+  { id: "projects", label: "Projects", sections: ["projects"] },
+  { id: "achievements", label: "Achievements", sections: ["achievements", "experience"] },
+  { id: "contact", label: "Contact", sections: ["contact"] },
+] as const;
+
+export type TabId = (typeof tabs)[number]["id"];
