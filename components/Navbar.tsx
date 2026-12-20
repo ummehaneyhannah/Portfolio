@@ -2,8 +2,19 @@
 
 import { useEffect } from "react";
 import { motion } from "framer-motion";
+import { Award, Code2, FlaskConical, FolderGit2, GraduationCap, Home, Mail } from "lucide-react";
 import { profile, tabs, type TabId } from "@/lib/content";
 import ThemeToggle from "./ThemeToggle";
+
+const tabIcons: Record<TabId, React.ComponentType<{ className?: string }>> = {
+  home: Home,
+  education: GraduationCap,
+  skills: Code2,
+  research: FlaskConical,
+  projects: FolderGit2,
+  achievements: Award,
+  contact: Mail,
+};
 
 export default function Navbar({ active, onSelect }: { active: TabId; onSelect: (id: TabId) => void }) {
   // keep the active tab visible in the scrollable tab row on small screens
@@ -30,7 +41,7 @@ export default function Navbar({ active, onSelect }: { active: TabId; onSelect: 
       <div className="container-page flex flex-wrap items-center justify-between lg:flex-nowrap lg:gap-6">
         <a
           href="#home"
-          className="order-1 flex h-16 items-center font-serif text-lg font-bold tracking-tight text-navy-900"
+          className="order-1 flex h-16 items-center font-display text-lg font-bold tracking-tight text-navy-900"
         >
           {profile.name}
         </a>
@@ -56,10 +67,14 @@ export default function Navbar({ active, onSelect }: { active: TabId; onSelect: 
                   aria-controls={`panel-${t.id}`}
                   tabIndex={selected ? 0 : -1}
                   onClick={() => onSelect(t.id)}
-                  className={`relative whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition ${
+                  className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition ${
                     selected ? "text-navy-900" : "text-slate-600 hover:text-navy-800"
                   }`}
                 >
+                  {(() => {
+                    const Icon = tabIcons[t.id];
+                    return <Icon className={`h-4 w-4 ${selected ? "text-accent-dark" : ""}`} />;
+                  })()}
                   {t.label}
                   {selected && (
                     <motion.span

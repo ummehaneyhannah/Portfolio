@@ -23,7 +23,7 @@ export default function Skills() {
               <div className="card h-full p-6 hover:-translate-y-0.5 hover:shadow-lg">
                 <div className="flex items-center gap-3 text-navy-800">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-50">{icons[s.category]}</span>
-                  <h3 className="font-serif text-base font-semibold">{s.category}</h3>
+                  <h3 className="font-display text-base font-semibold">{s.category}</h3>
                 </div>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {s.items.map((it) => (
@@ -40,7 +40,7 @@ export default function Skills() {
         <Reveal className="mt-8">
           <div className="card flex flex-col gap-4 bg-navy-900 p-6 text-white sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="flex items-center gap-2 font-serif text-lg font-semibold">
+              <p className="flex items-center gap-2 font-display text-lg font-semibold">
                 <Trophy className="h-5 w-5 text-accent" aria-hidden="true" /> Datathon skills
               </p>
               <ul className="mt-3 space-y-1.5 text-sm text-navy-100">

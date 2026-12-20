@@ -22,7 +22,7 @@ export default function About() {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="card p-6">
-              <h3 className="font-serif text-lg font-semibold text-navy-900">Research interests</h3>
+              <h3 className="font-display text-lg font-semibold text-navy-900">Research interests</h3>
               <ul className="mt-4 space-y-3">
                 {researchInterests.map((r) => (
                   <li key={r} className="flex items-center gap-3 text-slate-700">

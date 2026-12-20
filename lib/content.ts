@@ -16,6 +16,13 @@ export const profile = {
     "Computer Science and Telecommunication Engineering graduate focused on Machine Learning, Deep Learning, NLP, Computer Vision and Cyber Security.",
   intro:
     "I build end-to-end AI systems, from transformer-based NLP models to multilingual claim verification, and I am looking to apply my research and practical AI/ML skills in a challenging role within Bangladesh's IT sector.",
+  /** Phrases for the hero typing animation. Every one is drawn from the CV. */
+  roles: [
+    "Machine Learning & NLP Researcher",
+    "Bangla NLP & Speech Recognition",
+    "Explainable ML for Cyber Security",
+    "Building End-to-End AI Systems",
+  ],
   cvFile: "/Umme-Haney-CV.pdf",
   photo: "/profile.jpg",
 };
@@ -24,6 +31,7 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/ummey-haney-463124344/",
   github: "https://github.com/ummehaneyhannah",
   kaggle: "https://www.kaggle.com/ummeyhaney",
+  huggingface: "https://huggingface.co/Haneyhannah",
   deepquery: "https://deepquery-mu.vercel.app/",
   sentimentRepo: "https://github.com/ummehaneyhannah/nlp-sentiment-analysis",
 };
@@ -233,6 +241,7 @@ export const socials = [
   { id: "linkedin", label: "LinkedIn", href: links.linkedin },
   { id: "github", label: "GitHub", href: links.github },
   { id: "kaggle", label: "Kaggle", href: links.kaggle },
+  { id: "huggingface", label: "Hugging Face", href: links.huggingface },
 ] as const;
 
 /**

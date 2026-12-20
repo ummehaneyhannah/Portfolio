@@ -59,6 +59,24 @@ body {
   }
 }
 
+/* Hero touches */
+.caret { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.animate-float { animation: float 7s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.hero-glow { box-shadow: 0 0 60px -8px rgb(14 159 142 / 0.35); }
+.dark .hero-glow { box-shadow: 0 0 70px -6px rgb(45 212 191 / 0.35); }
+.dark img.border-white { border-color: #12213f; }
+
+/* Gentle interaction polish */
+.card:hover { border-color: rgb(14 159 142 / 0.45); }
+.dark .card:hover { border-color: rgb(45 212 191 / 0.4); box-shadow: 0 10px 30px -14px rgb(45 212 191 / 0.25); }
+.chip { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.chip:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgb(14 159 142 / 0.5); }
+
 /* Tab panel entrance */
 .tab-panel {
   animation: panelIn 0.28s ease-out;

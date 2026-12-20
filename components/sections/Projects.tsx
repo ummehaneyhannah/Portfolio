@@ -17,7 +17,7 @@ export default function Projects() {
             <Reveal key={p.title} delay={i * 0.08}>
               <article className="card flex h-full flex-col border-t-4 border-t-accent p-7 hover:-translate-y-1 hover:shadow-lg">
                 <p className="text-xs font-semibold uppercase tracking-wider text-accent-dark">Featured · {p.tagline}</p>
-                <h3 className="mt-2 font-serif text-xl font-semibold text-navy-900">{p.title}</h3>
+                <h3 className="mt-2 font-display text-xl font-semibold text-navy-900">{p.title}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-slate-600">{p.description}</p>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {p.tech.map((t) => (
@@ -52,7 +52,7 @@ export default function Projects() {
               <Reveal key={p.title}>
                 <article className="card p-6">
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{p.tagline}</p>
-                  <h3 className="mt-1 font-serif text-lg font-semibold text-navy-900">{p.title}</h3>
+                  <h3 className="mt-1 font-display text-lg font-semibold text-navy-900">{p.title}</h3>
                   <p className="mt-2 leading-relaxed text-slate-600">{p.description}</p>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {p.tech.map((t) => (

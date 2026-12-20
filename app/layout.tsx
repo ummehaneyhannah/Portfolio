@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/sora";
 import "./globals.css";
 import { SITE_URL, profile } from "@/lib/content";
 
@@ -64,6 +66,7 @@ const jsonLd = {
     "https://www.linkedin.com/in/ummey-haney-463124344/",
     "https://github.com/ummehaneyhannah",
     "https://www.kaggle.com/ummeyhaney",
+    "https://huggingface.co/Haneyhannah",
   ],
 };
 

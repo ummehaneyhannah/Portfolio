@@ -66,7 +66,7 @@ export default function Contact() {
             </div>
 
             <div className="card p-5">
-              <h3 className="font-serif text-base font-semibold text-navy-900">Academic references</h3>
+              <h3 className="font-display text-base font-semibold text-navy-900">Academic references</h3>
               <ul className="mt-3 space-y-3 text-sm">
                 {references.map((r) => (
                   <li key={r.name}>

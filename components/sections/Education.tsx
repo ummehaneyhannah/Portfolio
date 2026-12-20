@@ -17,7 +17,7 @@ export default function Education() {
                 </span>
                 <div className="card p-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-serif text-lg font-semibold text-navy-900">{e.degree}</h3>
+                    <h3 className="font-display text-lg font-semibold text-navy-900">{e.degree}</h3>
                     <span className="text-sm font-medium text-slate-500">{e.period}</span>
                   </div>
                   <p className="mt-1 text-slate-700">{e.institution}</p>

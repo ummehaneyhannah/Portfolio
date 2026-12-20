@@ -30,7 +30,7 @@ export default function Research() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">{r.kind}</span>
                   {r.venue && <span className="text-sm font-medium text-navy-700">{r.venue}</span>}
                 </div>
-                <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-navy-900">{r.title}</h3>
+                <h3 className="mt-3 font-display text-xl font-semibold leading-snug text-navy-900">{r.title}</h3>
                 <p className="mt-3 leading-relaxed text-slate-600">{r.summary}</p>
                 {r.highlight && (
                   <p className="mt-4 rounded-lg bg-accent-soft px-4 py-2.5 text-sm font-semibold text-accent-dark">{r.highlight}</p>

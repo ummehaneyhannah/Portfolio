@@ -40,6 +40,7 @@ const inScope = [
   "Has the ICCIT paper been published?",
   "What did she do at the DUET hackathon?",
   "Is there a Kaggle profile?",
+  "Does she have a Hugging Face profile?",
   "What is the thesis about?",
   "Does Umme have work experience?",
 ];

@@ -17,7 +17,7 @@ export default function Publications() {
             {research.map((r) => (
               <li key={r.title} className="flex flex-col gap-2 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                 <div>
-                  <p className="font-serif text-base font-semibold leading-snug text-navy-900">{r.title}</p>
+                  <p className="font-display text-base font-semibold leading-snug text-navy-900">{r.title}</p>
                   <p className="mt-1 text-sm text-slate-500">
                     {r.kind}
                     {r.venue ? ` · ${r.venue}` : ""}

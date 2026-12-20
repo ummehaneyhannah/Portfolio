@@ -8,6 +8,18 @@ function KaggleIcon({ className }: { className?: string }) {
   );
 }
 
+/** Simple smiley glyph used for the Hugging Face profile link. */
+function HuggingFaceIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M8.5 15c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8" />
+      <circle cx="9" cy="10" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="10" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export default function SocialIcon({ id, className = "h-5 w-5" }: { id: string; className?: string }) {
   switch (id) {
     case "linkedin":
@@ -16,6 +28,8 @@ export default function SocialIcon({ id, className = "h-5 w-5" }: { id: string; 
       return <Github className={className} aria-hidden="true" />;
     case "kaggle":
       return <KaggleIcon className={className} />;
+    case "huggingface":
+      return <HuggingFaceIcon className={className} />;
     default:
       return <Mail className={className} aria-hidden="true" />;
   }

@@ -137,8 +137,8 @@ export function buildKnowledgeBase(): Chunk[] {
   chunks.push({
     id: "contact",
     topic: "Contact",
-    keywords: ["contact", "email", "mail", "phone", "call", "number", "reach", "linkedin", "github", "kaggle", "social", "links", "link", "profile", "profiles", "address", "location", "live", "based", "where", "cv", "resume", "download"],
-    text: `Contact: email ${profile.email}; phone ${profile.phones.join(" or ")}; location ${profile.location}. LinkedIn: ${links.linkedin} · GitHub: ${links.github} · Kaggle: ${links.kaggle}. The CV can be downloaded from the Home section of this website.`,
+    keywords: ["contact", "email", "mail", "phone", "call", "number", "reach", "linkedin", "github", "kaggle", "social", "links", "link", "profile", "profiles", "huggingface", "hugging", "face", "address", "location", "live", "based", "where", "cv", "resume", "download"],
+    text: `Contact: email ${profile.email}; phone ${profile.phones.join(" or ")}; location ${profile.location}. LinkedIn: ${links.linkedin} · GitHub: ${links.github} · Kaggle: ${links.kaggle} · Hugging Face: ${links.huggingface}. The CV can be downloaded from the Home section of this website.`,
   });
 
   chunks.push({

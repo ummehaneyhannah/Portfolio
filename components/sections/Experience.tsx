@@ -16,7 +16,7 @@ export default function Experience() {
             <Reveal key={x.role + x.org} delay={i * 0.05}>
               <li className="card grid gap-2 p-6 sm:grid-cols-[1fr_auto] sm:gap-6">
                 <div>
-                  <h3 className="font-serif text-lg font-semibold text-navy-900">{x.role}</h3>
+                  <h3 className="font-display text-lg font-semibold text-navy-900">{x.role}</h3>
                   <p className="text-sm font-medium text-navy-600">{x.org}</p>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{x.detail}</p>
                 </div>

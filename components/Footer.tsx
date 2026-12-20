@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="border-t border-navy-900 bg-navy-950 text-navy-200">
       <div className="container-page flex flex-col items-center justify-between gap-5 py-10 text-center sm:flex-row sm:text-left">
         <div>
-          <p className="font-serif text-lg font-semibold text-white">{profile.name}</p>
+          <p className="font-display text-lg font-semibold text-white">{profile.name}</p>
           <p className="text-sm text-navy-300">{profile.title}</p>
         </div>
         <div className="flex items-center gap-3">
