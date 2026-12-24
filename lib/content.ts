@@ -77,7 +77,7 @@ export const education: EducationItem[] = [
     period: "2022–2026",
     result: "CGPA: 3.53 / 4.00",
     kind: "university",
-    url: "https://www.nstu.edu.bd/",
+    url: "https://nstu.edu.bd/",
   },
   {
     degree: "Higher Secondary Certificate (H.S.C)",
@@ -86,7 +86,7 @@ export const education: EducationItem[] = [
     period: "2020",
     result: "GPA: 5.00 / 5.00",
     kind: "school",
-    url: "https://www.mohsincollege.edu.bd/",
+    url: "https://www.mohsincollege.edu.bd/bn",
   },
   {
     degree: "Secondary School Certificate (S.S.C)",
@@ -95,6 +95,7 @@ export const education: EducationItem[] = [
     period: "2018",
     result: "GPA: 5.00 / 5.00",
     kind: "school",
+    url: "https://jbhighschool.edu.bd/",
   },
 ];
 
