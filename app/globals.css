@@ -77,6 +77,21 @@ body {
 .chip { transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .chip:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgb(14 159 142 / 0.5); }
 
+/* Slow idle drift for tilt cards */
+.drift { animation: drift 7s ease-in-out infinite; height: 100%; }
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.dark .card.ring-accent\/20 { --tw-ring-color: rgb(45 212 191 / 0.25); }
+
+/* Research diagrams */
+.flow { stroke-dasharray: 4 5; animation: flow 1.4s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -18; } }
+.wave-bar { transform-box: fill-box; transform-origin: center; animation: wave 1.1s ease-in-out infinite; }
+@keyframes wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.dark .ring-navy-100.bg-navy-50 { background-color: #0e1a33; }
+
 /* Tab panel entrance */
 .tab-panel {
   animation: panelIn 0.28s ease-out;

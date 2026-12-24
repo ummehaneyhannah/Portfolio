@@ -58,7 +58,7 @@ export function buildKnowledgeBase(): Chunk[] {
       id: `edu-${i}`,
       topic: "Education",
       keywords: ["education", "educational", "degree", "university", "college", "school", "study", "studied", "cgpa", "gpa", "grade", "graduate", "graduated", "bsc", "hsc", "ssc", "academic", "qualification", "qualifications", "result", "results", "noakhali", "nstu", "department"],
-      text: `${e.degree}, ${e.institution}${"department" in e && e.department ? `, ${e.department}` : ""} (${e.period}). ${e.result}.`,
+      text: `${e.degree}, ${e.institution}${e.department ? `, ${e.department}` : ""} (${e.period}). ${e.result}.${e.url ? ` Institution website: ${e.url}` : ""}`,
     });
   });
 

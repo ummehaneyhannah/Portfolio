@@ -68,31 +68,26 @@ Without a key the chatbot still works in retrieval-only mode. To enable natural-
 
 Never put the key in code, in `NEXT_PUBLIC_*` variables, or in GitHub. `.env.local` is git-ignored.
 
-## Deploy to Vercel (public URL)
+## Deploy to Netlify (public URL)
 
-1. Create a new **empty** repository on GitHub (e.g. `portfolio`).
-2. In this project folder (without `node_modules`):
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial portfolio"
-   git branch -M main
-   git remote add origin https://github.com/ummehaneyhannah/portfolio.git
-   git push -u origin main
-   ```
-3. Go to https://vercel.com, sign in with GitHub, click **Add New → Project**, and import the repository. Framework preset: Next.js (auto-detected). Leave build settings as default.
-4. Before clicking Deploy, open **Environment Variables** and add:
+`netlify.toml` is already in the project, so Netlify needs no manual build settings.
+
+1. Put the project on GitHub (an empty repository, then upload or `git push` the project files).
+2. Sign up at https://www.netlify.com with **Continue with GitHub**.
+3. Click **Add new site -> Import an existing project -> GitHub** and choose the repository.
+4. Leave the build settings as detected (build command `npm run build`). Before deploying, open **Add environment variables** and add:
    - `CHAT_PROVIDER` = `gemini` (or `anthropic`)
    - `GEMINI_API_KEY` (or `ANTHROPIC_API_KEY`) = your key
-   - `NEXT_PUBLIC_SITE_URL` = your final URL (you can set this after the first deploy)
-5. Click **Deploy**. After about a minute Vercel shows your public URL (`https://<project>.vercel.app`).
-6. Set `NEXT_PUBLIC_SITE_URL` to that URL in **Settings → Environment Variables**, then **Deployments → Redeploy** so SEO tags and the sitemap use the right address.
-7. Optional: add a custom domain in **Settings → Domains**.
+5. Click **Deploy**. After a few minutes Netlify shows a public address like `https://<name>.netlify.app`.
+6. Choose a nicer address in **Site configuration -> General -> Site details -> Change site name**.
+7. Add one more variable, `NEXT_PUBLIC_SITE_URL` = your final `https://<name>.netlify.app` (no trailing slash), then **Deploys -> Trigger deploy -> Deploy site** so SEO tags and the sitemap use the right address.
 
-Every `git push` to `main` redeploys automatically. The site runs on Vercel independently; nothing needs to stay open on your computer.
+Netlify sites are public by default, and every push to `main` redeploys automatically. Nothing needs to stay open on your computer.
+
+Vercel also works (`next build` is standard), but note that Vercel's deployment-specific links can require a Vercel login (Deployment Protection); only the project's production domain is public.
 
 ## Pre-launch checklist
 
 - Open the live URL on a phone and a laptop; click every nav item, social icon, project link and **Download CV**.
 - Open the chat bubble, click a suggested question, then ask something unrelated and confirm it politely refuses.
-- Confirm in Vercel logs that `/api/chat` responds 200 (add the API key if you only see plain CV-style answers).
+- Confirm in your host's function logs that `/api/chat` responds 200 (add the API key if you only see plain CV-style answers).

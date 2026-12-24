@@ -53,25 +53,48 @@ export const researchInterests = [
   "Cyber Security",
 ];
 
-export const education = [
+export type EducationItem = {
+  degree: string;
+  level: string;
+  institution: string;
+  department?: string;
+  period: string;
+  result: string;
+  kind: "university" | "school";
+  /** official website, only where it was verified */
+  url?: string;
+  /** optional: put a logo/photo in /public and set e.g. "/institutes/nstu.png" */
+  logo?: string;
+};
+
+/** Newest first (the Education section displays them oldest to newest). */
+export const education: EducationItem[] = [
   {
     degree: "BSc (Engg.) in Computer Science and Telecommunication Engineering",
+    level: "BSc (Engg.) in CSTE",
     institution: "Noakhali Science and Technology University",
     department: "Department of Computer Science and Telecommunication Engineering (CSTE)",
     period: "2022–2026",
     result: "CGPA: 3.53 / 4.00",
+    kind: "university",
+    url: "https://www.nstu.edu.bd/",
   },
   {
     degree: "Higher Secondary Certificate (H.S.C)",
+    level: "HSC · Science",
     institution: "Govt. Hazi Muhammad Mohsin College, Chittagong",
     period: "2020",
     result: "GPA: 5.00 / 5.00",
+    kind: "school",
+    url: "https://www.mohsincollege.edu.bd/",
   },
   {
     degree: "Secondary School Certificate (S.S.C)",
+    level: "SSC · Science",
     institution: "J.B. High School",
     period: "2018",
     result: "GPA: 5.00 / 5.00",
+    kind: "school",
   },
 ];
 
@@ -141,6 +164,10 @@ export type ResearchItem = {
   summary: string;
   tech: string[];
   highlight?: string;
+  /** which animated method diagram to show beside the item */
+  visual: "dialect" | "coping" | "ddos";
+  /** optional: a real figure from the paper (put it in /public and set e.g. "/research/ddos.png") */
+  image?: string;
 };
 
 export const research: ResearchItem[] = [
@@ -152,6 +179,7 @@ export const research: ResearchItem[] = [
     summary:
       "Machine learning-based speech recognition and classification for regional Bangla dialects, focusing on Sylheti, Chittagonian, Rangpuri and Noakhailla. Includes development of a regional dialect speech dataset and baseline models.",
     tech: ["Speech Recognition", "Dialect Classification", "Dataset Creation", "Bangla"],
+    visual: "dialect",
   },
   {
     title: "Coping-Strategy Classification in Bangla Text with Fine-Tuned Transformers and Retrieval-Augmented LLMs",
@@ -161,6 +189,7 @@ export const research: ResearchItem[] = [
       "A Bangla text classification framework that identifies coping strategies (Problem-Focused, Avoidant, Social Support, Spiritual/Relaxation) from mental-health-related text. It compares TF-IDF classical ML baselines with fine-tuned transformers (BanglaBERT, Bangla-BERT-base, XLM-RoBERTa) and retrieval-augmented LLM approaches on a curated dataset of about 5.7k samples.",
     tech: ["BanglaBERT", "Bangla-BERT-base", "XLM-RoBERTa", "TF-IDF", "RAG"],
     highlight: "BanglaBERT achieved the best macro F1 of 0.82.",
+    visual: "coping",
   },
   {
     title: "ML-Based DDoS Attack Detection and Prediction",
@@ -169,6 +198,7 @@ export const research: ResearchItem[] = [
     summary:
       "A machine learning framework for DDoS attack detection using a BA-ABO stacking ensemble (Random Forest, XGBoost and Extra Trees feeding a Logistic Regression meta-learner), with SMOTE-ENN class balancing and SHAP explainability, evaluated on the UNSW-NB15 benchmark dataset.",
     tech: ["Stacking Ensemble", "XGBoost", "Random Forest", "Extra Trees", "SMOTE-ENN", "SHAP", "UNSW-NB15"],
+    visual: "ddos",
   },
 ];
 

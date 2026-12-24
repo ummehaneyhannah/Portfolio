@@ -1,0 +1,18 @@
+# Netlify build settings for this Next.js site.
+# Netlify's official Next.js runtime plugin turns the app (including the /api/chat
+# chatbot route) into serverless functions automatically.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # These values are NOT secrets (a public URL and provider/model names), and they
+  # legitimately appear in the built site. Tell Netlify's secret scanner to skip them.
+  # The API key (GEMINI_API_KEY / ANTHROPIC_API_KEY) is still scanned, so Netlify
+  # would fail the build if it ever leaked into the output.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SITE_URL,CHAT_PROVIDER,GEMINI_MODEL,ANTHROPIC_MODEL"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
