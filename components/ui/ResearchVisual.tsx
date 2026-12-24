@@ -116,7 +116,7 @@ export default function ResearchVisual({ item }: { item: ResearchItem }) {
   return (
     <div className="relative flex aspect-[18/11] w-full items-center justify-center overflow-hidden rounded-xl bg-navy-50 p-3 ring-1 ring-navy-100 md:aspect-auto md:h-full md:min-h-[220px]">
       {item.image ? (
-        <Image src={item.image} alt={`Figure from: ${item.title}`} fill sizes="(max-width: 768px) 100vw, 360px" className="object-contain" />
+        <Image src={item.image} alt={item.imageAlt ?? `Figure from: ${item.title}`} fill sizes="(max-width: 768px) 100vw, 360px" className="object-contain" />
       ) : (
         <>
           {item.visual === "dialect" && <Dialect />}

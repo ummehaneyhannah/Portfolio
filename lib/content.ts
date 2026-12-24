@@ -169,17 +169,22 @@ export type ResearchItem = {
   visual: "dialect" | "coping" | "ddos";
   /** optional: a real figure from the paper (put it in /public and set e.g. "/research/ddos.png") */
   image?: string;
+  imageAlt?: string;
 };
 
 export const research: ResearchItem[] = [
   {
-    title: "Regional Bangla Dialect Speech Recognition / Classification",
+    title: "Wav2Vec2–Whisper Attention Fusion for Leakage-Aware Regional Bangla Dialect Classification",
     status: "Accepted",
     venue: "29th IEEE ICCIT 2026",
     kind: "Conference paper",
     summary:
-      "Machine learning-based speech recognition and classification for regional Bangla dialects, focusing on Sylheti, Chittagonian, Rangpuri and Noakhailla. Includes development of a regional dialect speech dataset and baseline models.",
-    tech: ["Speech Recognition", "Dialect Classification", "Dataset Creation", "Bangla"],
+      "Classifies five regional Bangla dialects (Barishal, Chittagong, Noakhali, Rangpur, Sylhet) from speech. Compares MFCC with SVM and XGBoost, Wav2Vec2-XLSR-53 with an MLP, and Wav2Vec2–MFCC fusion against a proposed Wav2Vec2–Whisper attention-pooling fusion, evaluated on 6,645 cleaned recordings with both a stratified random split and a category-level hard split.",
+    tech: ["Wav2Vec2", "Whisper", "Attention Pooling", "MFCC", "Dialect Classification", "Bangla"],
+    highlight:
+      "94.88% accuracy with Wav2Vec2–MFCC fusion (random split). Proposed model: 76.14% accuracy and 0.7614 macro-F1 on the harder category-level split.",
+    image: "/research/dialect-architecture.png",
+    imageAlt: "Architecture of the proposed Wav2Vec2–Whisper attention-pooling fusion model for five-class dialect prediction.",
     visual: "dialect",
   },
   {
@@ -187,9 +192,12 @@ export const research: ResearchItem[] = [
     status: "Under Review",
     kind: "Manuscript",
     summary:
-      "A Bangla text classification framework that identifies coping strategies (Problem-Focused, Avoidant, Social Support, Spiritual/Relaxation) from mental-health-related text. It compares TF-IDF classical ML baselines with fine-tuned transformers (BanglaBERT, Bangla-BERT-base, XLM-RoBERTa) and retrieval-augmented LLM approaches on a curated dataset of about 5.7k samples.",
-    tech: ["BanglaBERT", "Bangla-BERT-base", "XLM-RoBERTa", "TF-IDF", "RAG"],
-    highlight: "BanglaBERT achieved the best macro F1 of 0.82.",
+      "A Bangla text classification framework that identifies coping strategies (Problem-Focused, Avoidant, Social Support, Spiritual/Relaxation) in social-media posts from the BN-Cope dataset. It compares TF-IDF classical ML baselines, fine-tuned transformers (BanglaBERT, Bangla-BERT-base, XLM-RoBERTa) and retrieval-augmented LLMs on one shared 859-post test set.",
+    tech: ["BanglaBERT", "Bangla-BERT-base", "XLM-RoBERTa", "TF-IDF", "RAG", "LLMs"],
+    highlight:
+      "Best fine-tuned model: BanglaBERT (81.10% accuracy). Best overall: Claude Haiku 5.5 with retrieval-augmented prompting (86.73% accuracy, 86.79 macro-F1).",
+    image: "/research/coping-method.png",
+    imageAlt: "Overall methodological process: BN-Cope dataset split into a classical ML plus transformer branch and a retrieval-augmented LLM branch, evaluated on the same 859-post test set.",
     visual: "coping",
   },
   {
@@ -197,8 +205,11 @@ export const research: ResearchItem[] = [
     status: "Ongoing",
     kind: "Undergraduate thesis",
     summary:
-      "A machine learning framework for DDoS attack detection using a BA-ABO stacking ensemble (Random Forest, XGBoost and Extra Trees feeding a Logistic Regression meta-learner), with SMOTE-ENN class balancing and SHAP explainability, evaluated on the UNSW-NB15 benchmark dataset.",
-    tech: ["Stacking Ensemble", "XGBoost", "Random Forest", "Extra Trees", "SMOTE-ENN", "SHAP", "UNSW-NB15"],
+      "An explainable DDoS detection framework on UNSW-NB15. Binary African Buffalo Optimization (ABO) selects 38 of 42 features, SMOTE-ENN balances the training data, and a validation-tuned LightGBM–TabNN blend makes the decision. SHAP evidence and behavioural context are passed to an LLM to produce short natural-language explanations.",
+    tech: ["African Buffalo Optimization", "LightGBM", "TabNN", "SMOTE-ENN", "SHAP", "LLM Explanations", "UNSW-NB15"],
+    highlight: "On the unseen test set: 97.80% accuracy, 0.8014 F1 and 0.7984 MCC, detecting 92.9% of attacks.",
+    image: "/research/ddos-architecture.png",
+    imageAlt: "Architecture of the LightGBM–TabNN blend with SHAP, behavioural context and LLM explanation layer.",
     visual: "ddos",
   },
 ];
