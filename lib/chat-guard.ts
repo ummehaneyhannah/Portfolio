@@ -4,6 +4,8 @@ export const FALLBACK_UNKNOWN =
   "I don't have that information in my knowledge base. Please refer to the contact section for further inquiries.";
 export const FALLBACK_OFF_TOPIC =
   "I'm designed to answer questions specifically about this portfolio owner, including academic background, skills, research, projects, and professional experience.";
+export const FALLBACK_PROTECTED =
+  "Details of unpublished and ongoing research (methods, datasets, results) are not shared here. You can see each paper's title and status in the Research section, and use the contact section to get in touch.";
 export const FALLBACK_UNAVAILABLE =
   "The AI assistant is temporarily unavailable. Please try again in a moment, or use the contact section to reach out directly.";
 
@@ -88,6 +90,15 @@ const INJECTION_PATTERNS: RegExp[] = [
   /\bprompt injection\b/i,
 ];
 
+/** Unpublished / under-review work: the bot may give title and status, never methods, data or results. */
+const PROTECTED_RE =
+  /\b(accuracy|f1|macro[- ]?f1|mcc|precision|recall|auc|result|results|score|scores|performance|finding|findings|method|methods|methodology|approach|architecture|algorithm|model|models|dataset|data set|data|feature|features|hyperparameter|hyperparameters|experiment|experiments|how (does|did|do)|implementation|technique|contribution|novelty|abstract|full text|pdf|draft)\b/i;
+const RESEARCH_TOPIC_RE = /\b(paper|papers|manuscript|thesis|ddos|dialect|coping|iccit|publication|publications|research work)\b/i;
+
+export function asksForResearchDetails(text: string): boolean {
+  return RESEARCH_TOPIC_RE.test(text) && PROTECTED_RE.test(text);
+}
+
 export function looksLikeInjection(text: string): boolean {
   return INJECTION_PATTERNS.some((re) => re.test(text));
 }
@@ -138,7 +149,7 @@ export function retrieve(query: string, topK = 5): Scored[] {
 
 export type ScopeDecision =
   | { inScope: true; context: Chunk[]; scoreTop: number }
-  | { inScope: false; reason: "injection" | "off-topic" };
+  | { inScope: false; reason: "injection" | "off-topic" | "protected" };
 
 /**
  * Decide whether a user question is about the portfolio owner.
@@ -147,6 +158,8 @@ export type ScopeDecision =
 export function checkScope(messages: ChatMessage[]): ScopeDecision {
   const last = messages[messages.length - 1].content;
   if (looksLikeInjection(last)) return { inScope: false, reason: "injection" };
+
+  if (asksForResearchDetails(last)) return { inScope: false, reason: "protected" };
 
   const prevUser = [...messages.slice(0, -1)].reverse().find((m) => m.role === "user")?.content;
   const lowered = last.toLowerCase();

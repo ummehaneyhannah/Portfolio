@@ -19,6 +19,7 @@ const config: Config = {
           900: "#12213f",
           950: "#0b1428",
         },
+        peach: { 50: "#fffaf6", 100: "#ffeee3", 200: "#fbdcc8" },
         accent: {
           DEFAULT: "#0e9f8e",
           dark: "#0b7f72",

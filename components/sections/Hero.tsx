@@ -9,7 +9,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-gradient-to-b from-navy-50 to-white pt-12 pb-16 dark:from-navy-900 dark:to-navy-950 sm:pt-16 sm:pb-20"
+      className="relative overflow-hidden bg-gradient-to-b from-peach-100/70 to-transparent pt-12 pb-16 dark:from-[#242b3b]/70 dark:to-transparent sm:pt-16 sm:pb-20"
     >
       <ParticleField />
       <div className="container-page relative grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr]">

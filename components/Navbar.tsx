@@ -37,7 +37,7 @@ export default function Navbar({ active, onSelect }: { active: TabId; onSelect: 
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-peach-50/85 backdrop-blur">
       <div className="container-page flex flex-wrap items-center justify-between lg:flex-nowrap lg:gap-6">
         <a
           href="#home"

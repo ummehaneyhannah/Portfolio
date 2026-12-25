@@ -4,6 +4,7 @@ import { education } from "@/lib/content";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 import TiltCard from "../ui/TiltCard";
+import PhotoFade from "../ui/PhotoFade";
 
 export default function Education() {
   // oldest to newest, so the university degree lands last (and is highlighted)
@@ -22,11 +23,13 @@ export default function Education() {
                 <Reveal delay={i * 0.08} className="h-full">
                   <TiltCard driftDelay={i * 0.9} className="h-full">
                     <article
-                      className={`card flex h-full flex-col items-center p-7 text-center ${
+                      className={`card flex h-full flex-col items-center overflow-hidden text-center ${
                         featured ? "border-accent/50 shadow-lg ring-1 ring-accent/20" : ""
                       }`}
                     >
-                      <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-navy-100 bg-white shadow-card">
+                      {e.photos && e.photos.length > 0 && <PhotoFade photos={e.photos} alt={`${e.institution} campus`} />}
+                      <div className="px-7 pb-7 flex w-full flex-1 flex-col items-center">
+                      <div className={`flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-white shadow-card ${e.photos?.length ? "-mt-12 relative" : "mt-7"}`}>
                         {e.logo ? (
                           <Image src={e.logo} alt={`${e.institution} logo`} width={96} height={96} className="h-full w-full object-contain p-2" />
                         ) : (
@@ -61,6 +64,7 @@ export default function Education() {
                             <span className="sr-only"> of {e.institution} (opens in a new tab)</span>
                           </a>
                         )}
+                      </div>
                       </div>
                     </article>
                   </TiltCard>

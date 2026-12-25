@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   FALLBACK_OFF_TOPIC,
+  FALLBACK_PROTECTED,
   FALLBACK_UNAVAILABLE,
   SYSTEM_PROMPT,
   checkScope,
@@ -114,7 +115,7 @@ export async function POST(req: Request) {
 
   // Scope filter runs BEFORE any model call: unrelated questions never reach the LLM.
   const scope = checkScope(messages);
-  if (!scope.inScope) return NextResponse.json({ reply: FALLBACK_OFF_TOPIC, mode: "filtered" });
+  if (!scope.inScope) return NextResponse.json({ reply: scope.reason === "protected" ? FALLBACK_PROTECTED : FALLBACK_OFF_TOPIC, mode: "filtered" });
 
   const provider = pickProvider();
   if (!provider) {

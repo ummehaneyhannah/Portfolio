@@ -23,9 +23,9 @@ function T({ x, y, children, size = 10, cls = label, weight = 600 }: { x: number
 }
 
 function Dialect() {
-  const dialects = ["Sylheti", "Chittagonian", "Rangpuri", "Noakhailla"];
+  const dialects = ["Speech audio", "Acoustic features", "Embeddings", "Classifier"];
   return (
-    <svg viewBox="0 0 360 220" role="img" aria-label="Diagram: four regional Bangla dialects feed a speech dataset, which feeds baseline models" className="h-full w-full">
+    <svg viewBox="0 0 360 220" role="img" aria-label="Diagram: regional Bangla speech recordings feed a dialect classification model" className="h-full w-full">
       {dialects.map((d, i) => {
         const y = 20 + i * 44;
         return (
@@ -41,11 +41,11 @@ function Dialect() {
       {[0, 1, 2, 3, 4].map((k) => (
         <rect key={k} x={172 + k * 6} y={102} width="3" height="16" rx="1.5" className="wave-bar fill-accent dark:fill-teal-300" style={{ animationDelay: `${k * 0.15}s` }} />
       ))}
-      <T x={184} y={146} size={9.5} cls={sub} weight={500}>Speech dataset</T>
+      <T x={184} y={146} size={9.5} cls={sub} weight={500}>Dialect model</T>
       <path d="M206 110 L 246 110" className={line} strokeWidth="1.5" />
       <rect x="246" y="86" width="104" height="48" rx="10" className={boxAccent} strokeWidth="1.5" />
-      <T x={298} y={107} size={11}>Baseline</T>
-      <T x={298} y={122} size={11}>models</T>
+      <T x={298} y={107} size={11}>Dialect</T>
+      <T x={298} y={122} size={11}>prediction</T>
       <T x={180} y={206} size={10} cls={sub} weight={500}>Regional dialect speech recognition / classification</T>
     </svg>
   );
@@ -84,30 +84,16 @@ function Coping() {
 }
 
 function Ddos() {
+  const steps = ["UNSW-NB15", "Feature selection", "Ensemble model", "Explainability"];
   return (
-    <svg viewBox="0 0 360 220" role="img" aria-label="Diagram: UNSW-NB15 data is balanced with SMOTE-ENN, passed to Random Forest, XGBoost and Extra Trees, combined by a Logistic Regression meta-learner, and explained with SHAP" className="h-full w-full">
-      <rect x="6" y="78" width="62" height="52" rx="10" className={boxAccent} strokeWidth="1.5" />
-      <T x={37} y={101} size={10}>UNSW-</T>
-      <T x={37} y={115} size={10}>NB15</T>
-      <path d="M68 104 L 84 104" className={line} strokeWidth="1.5" />
-      <rect x="84" y="78" width="62" height="52" rx="10" className={box} />
-      <T x={115} y={101} size={10}>SMOTE-</T>
-      <T x={115} y={115} size={10}>ENN</T>
-      {["Random Forest", "XGBoost", "Extra Trees"].map((n, i) => (
+    <svg viewBox="0 0 360 220" role="img" aria-label="Diagram: UNSW-NB15 traffic data, feature selection, an ensemble detection model, and explainability" className="h-full w-full">
+      {steps.map((n, i) => (
         <g key={n}>
-          <path d={`M146 104 C 160 104, 160 ${40 + i * 42}, 174 ${40 + i * 42}`} className={line} strokeWidth="1.5" style={{ animationDelay: `${i * 0.2}s` }} />
-          <rect x="174" y={24 + i * 42} width="92" height="32" rx="9" className={box} />
-          <T x={220} y={44 + i * 42} size={10}>{n}</T>
-          <path d={`M266 ${40 + i * 42} C 280 ${40 + i * 42}, 280 104, 292 104`} className={line} strokeWidth="1.5" style={{ animationDelay: `${0.4 + i * 0.2}s` }} />
+          {i > 0 && <path d={`M180 ${30 + (i - 1) * 50 + 30} L 180 ${30 + i * 50}`} className={line} strokeWidth="1.5" style={{ animationDelay: `${i * 0.2}s` }} />}
+          <rect x="90" y={30 + i * 50 - 0} width="180" height="30" rx="10" className={i === 0 || i === 3 ? boxAccent : box} strokeWidth={i === 0 || i === 3 ? 1.5 : undefined} />
+          <T x={180} y={50 + i * 50} size={11}>{n}</T>
         </g>
       ))}
-      <rect x="292" y="78" width="62" height="52" rx="10" className={boxAccent} strokeWidth="1.5" />
-      <T x={323} y={97} size={9.5}>Logistic</T>
-      <T x={323} y={110} size={9.5}>Regression</T>
-      <T x={323} y={123} size={8.5} cls={sub} weight={500}>meta-learner</T>
-      <rect x="120" y="164" width="120" height="26" rx="13" className={box} />
-      <T x={180} y={181} size={10}>SHAP explainability</T>
-      <T x={180} y={210} size={10} cls={sub} weight={500}>BA-ABO stacking ensemble · DDoS detection</T>
     </svg>
   );
 }
@@ -116,7 +102,7 @@ export default function ResearchVisual({ item }: { item: ResearchItem }) {
   return (
     <div className="relative flex aspect-[18/11] w-full items-center justify-center overflow-hidden rounded-xl bg-navy-50 p-3 ring-1 ring-navy-100 md:aspect-auto md:h-full md:min-h-[220px]">
       {item.image ? (
-        <Image src={item.image} alt={item.imageAlt ?? `Figure from: ${item.title}`} fill sizes="(max-width: 768px) 100vw, 360px" className="object-contain" />
+        <Image src={item.image} alt={`Figure from: ${item.title}`} fill sizes="(max-width: 768px) 100vw, 360px" className="object-contain" />
       ) : (
         <>
           {item.visual === "dialect" && <Dialect />}

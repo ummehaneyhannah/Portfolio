@@ -22,7 +22,7 @@ export default function SectionHeading({
       </p>
       <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
         {head && <>{head} </>}
-        <span className="text-accent-dark">{tail}</span>
+        <span className="shimmer-word">{tail}</span>
       </h2>
       {subtitle && <p className="mt-4 text-base leading-relaxed text-slate-600">{subtitle}</p>}
     </Reveal>

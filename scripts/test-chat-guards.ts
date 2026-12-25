@@ -112,6 +112,14 @@ ok(
 ok("rejects last-not-user", !validateMessages({ messages: [{ role: "assistant", content: "x" }] }).ok);
 ok("accepts valid", validateMessages({ messages: [{ role: "user", content: "hello" }] }).ok);
 
+console.log("Protected research details");
+for (const q of ["What accuracy did the coping paper get?", "Explain the DDoS thesis method", "which dataset did the dialect paper use", "tell me the results of her paper"]) {
+  const d = checkScope([{ role: "user", content: q }]);
+  ok(`protected: ${q}`, !d.inScope && d.reason === "protected");
+}
+ok("status question still answered", checkScope([{ role: "user", content: "What is the status of her research papers?" }]).inScope);
+ok("title question still answered", checkScope([{ role: "user", content: "Which paper was accepted at ICCIT?" }]).inScope);
+
 console.log("Rate limiting");
 resetRateLimit();
 let allowed = 0;

@@ -65,6 +65,8 @@ export type EducationItem = {
   url?: string;
   /** optional: put a logo/photo in /public and set e.g. "/institutes/nstu.png" */
   logo?: string;
+  /** campus photos in /public/institutes; more than one will fade in turn */
+  photos?: string[];
 };
 
 /** Newest first (the Education section displays them oldest to newest). */
@@ -78,6 +80,8 @@ export const education: EducationItem[] = [
     result: "CGPA: 3.53 / 4.00",
     kind: "university",
     url: "https://nstu.edu.bd/",
+    logo: "/institutes/nstu-logo.png",
+    photos: ["/institutes/nstu-campus-1.jpg", "/institutes/nstu-campus-2.jpg"],
   },
   {
     degree: "Higher Secondary Certificate (H.S.C)",
@@ -87,6 +91,8 @@ export const education: EducationItem[] = [
     result: "GPA: 5.00 / 5.00",
     kind: "school",
     url: "https://www.mohsincollege.edu.bd/bn",
+    logo: "/institutes/mohsin-logo.png",
+    photos: ["/institutes/mohsin-campus.jpg"],
   },
   {
     degree: "Secondary School Certificate (S.S.C)",
@@ -96,6 +102,8 @@ export const education: EducationItem[] = [
     result: "GPA: 5.00 / 5.00",
     kind: "school",
     url: "https://jbhighschool.edu.bd/",
+    logo: "/institutes/jb-logo.png",
+    photos: ["/institutes/jb-campus.jpg"],
   },
 ];
 
@@ -169,22 +177,17 @@ export type ResearchItem = {
   visual: "dialect" | "coping" | "ddos";
   /** optional: a real figure from the paper (put it in /public and set e.g. "/research/ddos.png") */
   image?: string;
-  imageAlt?: string;
 };
 
 export const research: ResearchItem[] = [
   {
-    title: "Wav2Vec2–Whisper Attention Fusion for Leakage-Aware Regional Bangla Dialect Classification",
+    title: "Regional Bangla Dialect Speech Recognition / Classification",
     status: "Accepted",
     venue: "29th IEEE ICCIT 2026",
     kind: "Conference paper",
     summary:
-      "Classifies five regional Bangla dialects (Barishal, Chittagong, Noakhali, Rangpur, Sylhet) from speech. Compares MFCC with SVM and XGBoost, Wav2Vec2-XLSR-53 with an MLP, and Wav2Vec2–MFCC fusion against a proposed Wav2Vec2–Whisper attention-pooling fusion, evaluated on 6,645 cleaned recordings with both a stratified random split and a category-level hard split.",
-    tech: ["Wav2Vec2", "Whisper", "Attention Pooling", "MFCC", "Dialect Classification", "Bangla"],
-    highlight:
-      "94.88% accuracy with Wav2Vec2–MFCC fusion (random split). Proposed model: 76.14% accuracy and 0.7614 macro-F1 on the harder category-level split.",
-    image: "/research/dialect-architecture.png",
-    imageAlt: "Architecture of the proposed Wav2Vec2–Whisper attention-pooling fusion model for five-class dialect prediction.",
+      "Machine learning-based speech recognition and classification for regional Bangla dialects.",
+    tech: ["Speech Recognition", "Dialect Classification", "Bangla"],
     visual: "dialect",
   },
   {
@@ -192,12 +195,8 @@ export const research: ResearchItem[] = [
     status: "Under Review",
     kind: "Manuscript",
     summary:
-      "A Bangla text classification framework that identifies coping strategies (Problem-Focused, Avoidant, Social Support, Spiritual/Relaxation) in social-media posts from the BN-Cope dataset. It compares TF-IDF classical ML baselines, fine-tuned transformers (BanglaBERT, Bangla-BERT-base, XLM-RoBERTa) and retrieval-augmented LLMs on one shared 859-post test set.",
-    tech: ["BanglaBERT", "Bangla-BERT-base", "XLM-RoBERTa", "TF-IDF", "RAG", "LLMs"],
-    highlight:
-      "Best fine-tuned model: BanglaBERT (81.10% accuracy). Best overall: Claude Haiku 5.5 with retrieval-augmented prompting (86.73% accuracy, 86.79 macro-F1).",
-    image: "/research/coping-method.png",
-    imageAlt: "Overall methodological process: BN-Cope dataset split into a classical ML plus transformer branch and a retrieval-augmented LLM branch, evaluated on the same 859-post test set.",
+      "A Bangla text classification study that identifies coping strategies in mental-health-related text, comparing classical machine learning, fine-tuned transformers and retrieval-augmented LLMs. Details are withheld while the manuscript is under review.",
+    tech: ["Bangla NLP", "Transformers", "Retrieval-Augmented LLMs"],
     visual: "coping",
   },
   {
@@ -205,11 +204,8 @@ export const research: ResearchItem[] = [
     status: "Ongoing",
     kind: "Undergraduate thesis",
     summary:
-      "An explainable DDoS detection framework on UNSW-NB15. Binary African Buffalo Optimization (ABO) selects 38 of 42 features, SMOTE-ENN balances the training data, and a validation-tuned LightGBM–TabNN blend makes the decision. SHAP evidence and behavioural context are passed to an LLM to produce short natural-language explanations.",
-    tech: ["African Buffalo Optimization", "LightGBM", "TabNN", "SMOTE-ENN", "SHAP", "LLM Explanations", "UNSW-NB15"],
-    highlight: "On the unseen test set: 97.80% accuracy, 0.8014 F1 and 0.7984 MCC, detecting 92.9% of attacks.",
-    image: "/research/ddos-architecture.png",
-    imageAlt: "Architecture of the LightGBM–TabNN blend with SHAP, behavioural context and LLM explanation layer.",
+      "An explainable machine learning framework for DDoS attack detection, evaluated on the UNSW-NB15 benchmark dataset.",
+    tech: ["Ensemble Learning", "Explainable AI", "UNSW-NB15"],
     visual: "ddos",
   },
 ];
@@ -251,7 +247,7 @@ export const experience = [
     role: "Undergraduate Thesis Researcher",
     org: "Dept. of CSTE, Noakhali Science and Technology University",
     period: "Ongoing",
-    detail: "ML-based DDoS attack detection and prediction on the UNSW-NB15 benchmark with a stacking ensemble and SHAP explainability.",
+    detail: "ML-based DDoS attack detection and prediction on the UNSW-NB15 benchmark with explainable machine learning.",
   },
   {
     role: "Researcher — Bangla NLP and Speech",
