@@ -130,6 +130,7 @@ export type ProjectItem = {
   description: string;
   tech: string[];
   featured: boolean;
+  visual: "deepquery" | "sentiment" | "calls";
   links: { label: string; href: string; kind: "demo" | "github" }[];
 };
 
@@ -141,6 +142,7 @@ export const projects: ProjectItem[] = [
       "An AI-powered research agent that searches the web and reads full source content to give source-grounded answers. It can generate images from text prompts, and it reads and summarizes uploaded PDFs with page-level citations.",
     tech: ["LLM Agent", "Web Search", "Multimodal"],
     featured: true,
+    visual: "deepquery",
     links: [{ label: "Live demo", href: links.deepquery, kind: "demo" }],
   },
   {
@@ -150,6 +152,7 @@ export const projects: ProjectItem[] = [
       "A sentiment analysis system that classifies movie reviews as Positive or Negative. It compares a TF-IDF + Logistic Regression baseline with a fine-tuned DistilBERT transformer, and is deployed as an interactive Streamlit demo.",
     tech: ["NLP", "DistilBERT", "Streamlit", "TF-IDF", "Logistic Regression"],
     featured: true,
+    visual: "sentiment",
     links: [{ label: "GitHub repository", href: links.sentimentRepo, kind: "github" }],
   },
   {
@@ -159,6 +162,7 @@ export const projects: ProjectItem[] = [
       "A DataCamp guided project analyzing customer support call transcripts to extract insights using text analytics and NLP techniques.",
     tech: ["NLP", "Text Analytics"],
     featured: false,
+    visual: "calls",
     links: [],
   },
 ];

@@ -8,8 +8,8 @@ import type { ResearchItem } from "@/lib/content";
  *   comes from the CV description of that work; no results or numbers are invented.
  */
 
-const box = "fill-white stroke-navy-200 dark:fill-navy-900 dark:stroke-navy-600";
-const boxAccent = "fill-accent-soft stroke-accent dark:fill-[#0c2e38] dark:stroke-teal-400";
+const box = "fill-white stroke-navy-200 dark:fill-[#242b3b] dark:stroke-[#46526e]";
+const boxAccent = "fill-accent-soft stroke-accent dark:fill-[#1f3a44] dark:stroke-teal-400";
 const label = "fill-navy-800 dark:fill-slate-100";
 const sub = "fill-slate-500 dark:fill-slate-400";
 const line = "flow fill-none stroke-accent dark:stroke-teal-400";

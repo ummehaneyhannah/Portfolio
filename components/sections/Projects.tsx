@@ -2,6 +2,7 @@ import { ExternalLink, Github } from "lucide-react";
 import { projects } from "@/lib/content";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
+import ProjectVisual from "../ui/ProjectVisual";
 
 export default function Projects() {
   const featured = projects.filter((p) => p.featured);
@@ -16,7 +17,8 @@ export default function Projects() {
           {featured.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08}>
               <article className="card flex h-full flex-col border-t-4 border-t-accent p-7 hover:-translate-y-1 hover:shadow-lg">
-                <p className="text-xs font-semibold uppercase tracking-wider text-accent-dark">Featured · {p.tagline}</p>
+                <ProjectVisual item={p} />
+                <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-accent-dark">Featured · {p.tagline}</p>
                 <h3 className="mt-2 font-display text-xl font-semibold text-navy-900">{p.title}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-slate-600">{p.description}</p>
                 <ul className="mt-5 flex flex-wrap gap-2">
@@ -50,7 +52,9 @@ export default function Projects() {
           <div className="mt-6 grid gap-6">
             {others.map((p) => (
               <Reveal key={p.title}>
-                <article className="card p-6">
+                <article className="card grid gap-5 p-6 sm:grid-cols-[minmax(0,260px)_1fr] sm:items-center">
+                  <ProjectVisual item={p} />
+                  <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{p.tagline}</p>
                   <h3 className="mt-1 font-display text-lg font-semibold text-navy-900">{p.title}</h3>
                   <p className="mt-2 leading-relaxed text-slate-600">{p.description}</p>
@@ -61,6 +65,7 @@ export default function Projects() {
                       </li>
                     ))}
                   </ul>
+                  </div>
                 </article>
               </Reveal>
             ))}
